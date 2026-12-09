@@ -71,7 +71,14 @@ jobs:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # Trusted publishing: crates.io accepts this workflow, run in this
+    # environment, in exchange for a token valid for 30 minutes. A full
+    # publish of the four crates has taken about two minutes.
     environment: crates-io
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -92,8 +99,12 @@ jobs:
       - name: Use the repo-pinned Rust toolchain
         run: rustup show
 
+      - name: Get a crates.io token
+        id: auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+
       - name: Publish in dependency order with index polling
         env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
           RETRY_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.retry }}
         run: scripts/publish-crates.sh "$GITHUB_REF_NAME"
