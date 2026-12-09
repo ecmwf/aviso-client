@@ -208,19 +208,16 @@ jobs:
         run: rm -rf "$TMPDIR" target dist .venv
 
   # ── C++: the PACKAGED artifact against the real stack ───────────
-  # Same host-orchestration as ci.yml's e2e job (and the same single-flight
-  # concurrency group: the stack binds fixed 127.0.0.1 ports on the shared
-  # host). The difference from the everyday cpp/e2e jobs is what gets linked:
-  # the examples build against a `cargo cinstall` staging prefix, the exact
-  # layout a release tarball ships, not the cargo target directory.
+  # Same host-orchestration as ci.yml's e2e job, on a GitHub-hosted runner
+  # for the same reason. The difference from the everyday cpp/e2e jobs is
+  # what gets linked: the examples build against a `cargo cinstall` staging
+  # prefix, the exact layout a release tarball ships, not the cargo target
+  # directory.
   cpp-packaged:
     name: c++ packaged artifact gate
     needs: version-consistency
-    runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
-    concurrency:
-      group: aviso-client-e2e
-      cancel-in-progress: false
     env:
       COMPOSE_PROJECT_NAME: aviso-client-e2e
       COMPOSE: docker compose -f tests/e2e/docker-compose.yml

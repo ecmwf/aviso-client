@@ -332,23 +332,19 @@ jobs:
   # real-wire ~15-20s cycles, so timeout-minutes bounds a hung stack.
   e2e:
     name: e2e
+    # Fork PRs get no secrets, so they could not reach the sccache bucket.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
-    # As a required gate on a shared host, bound the run so a hung stack
-    # fails in minutes and frees the single-flight lock below, rather
-    # than holding every other PR behind it until the default timeout.
+    # A GitHub-hosted runner: the job drives the host's Docker daemon, and
+    # a fresh VM per run keeps that away from shared runners. Each run has
+    # the machine to itself, so runs need no lock against each other.
+    runs-on: ubuntu-latest
     timeout-minutes: 30
-    # The stack binds fixed 127.0.0.1 ports and one compose project on
-    # the shared host, so only one e2e job may run at a time repo-wide.
-    concurrency:
-      group: aviso-client-e2e
-      cancel-in-progress: false
     env:
       COMPOSE_PROJECT_NAME: aviso-client-e2e
       COMPOSE: docker compose -f tests/e2e/docker-compose.yml
       CI_IMAGE: eccr.ecmwf.int/aviso/cli-ci:0.4.0
-      # Looser readiness deadline than the 60s local default: a loaded
-      # shared host can be slow to bring the stack up.
+      # Looser readiness deadline than the 60s local default: a CI runner
+      # can be slow to bring the stack up.
       AVISO_E2E_TIMEOUT_SECS: "120"
       SCCACHE_ENDPOINT: ${{ vars.SCCACHE_ENDPOINT }}
     steps:
