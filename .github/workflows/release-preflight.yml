@@ -57,9 +57,6 @@ jobs:
     runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
-      credentials:
-        username: ${{ secrets.ECMWF_DOCKER_REGISTRY_USERNAME }}
-        password: ${{ secrets.ECMWF_DOCKER_REGISTRY_ACCESS_TOKEN }}
     defaults:
       run:
         # In a container job the runner's fallback shell is sh, which rejects
@@ -130,9 +127,6 @@ jobs:
     runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
-      credentials:
-        username: ${{ secrets.ECMWF_DOCKER_REGISTRY_USERNAME }}
-        password: ${{ secrets.ECMWF_DOCKER_REGISTRY_ACCESS_TOKEN }}
     defaults:
       run:
         shell: bash
@@ -242,25 +236,9 @@ jobs:
 
       - name: Preflight (host must orchestrate Docker)
         run: |
-          # Keep registry creds in a fresh per-run dir, 0700 so the
-          # config.json token is not world-readable on the shared host.
-          DOCKER_CONFIG="$RUNNER_TEMP/docker-$GITHUB_RUN_ID"
-          rm -rf "$DOCKER_CONFIG"
-          mkdir -p "$DOCKER_CONFIG"
-          chmod 700 "$DOCKER_CONFIG"
-          echo "DOCKER_CONFIG=$DOCKER_CONFIG" >> "$GITHUB_ENV"
           command -v docker >/dev/null || { echo "::error::docker missing on runner host"; exit 1; }
           docker compose version >/dev/null 2>&1 || { echo "::error::docker compose plugin missing"; exit 1; }
           command -v curl >/dev/null || { echo "::error::curl missing on runner host"; exit 1; }
-
-      - name: Log in to ECCR
-        # Secrets via env, not inline: a Harbor robot username like
-        # "robot$aviso" would otherwise be shell-expanded ($aviso -> "")
-        # and the login would fail unauthorized.
-        env:
-          ECCR_USER: ${{ secrets.ECMWF_DOCKER_REGISTRY_USERNAME }}
-          ECCR_TOKEN: ${{ secrets.ECMWF_DOCKER_REGISTRY_ACCESS_TOKEN }}
-        run: printf '%s' "$ECCR_TOKEN" | docker login eccr.ecmwf.int -u "$ECCR_USER" --password-stdin
 
       - name: Clear any stale stack or runner from a cancelled run
         run: |
@@ -322,10 +300,6 @@ jobs:
       - name: Tear down the stack
         if: always()
         run: $COMPOSE down -v --remove-orphans || true
-
-      - name: Remove temporary docker credentials
-        if: always()
-        run: if [ -n "${DOCKER_CONFIG:-}" ]; then rm -rf "$DOCKER_CONFIG"; fi
 
   # ── Aggregate gate: one status to read ──────────────────────────
   preflight-pass:

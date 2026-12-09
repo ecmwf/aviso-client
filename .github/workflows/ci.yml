@@ -31,9 +31,6 @@ jobs:
     runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
-      credentials:
-        username: ${{ secrets.ECMWF_DOCKER_REGISTRY_USERNAME }}
-        password: ${{ secrets.ECMWF_DOCKER_REGISTRY_ACCESS_TOKEN }}
     env:
       RUSTC_WRAPPER: sccache
       CARGO_INCREMENTAL: "0"
@@ -96,9 +93,6 @@ jobs:
     runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
-      credentials:
-        username: ${{ secrets.ECMWF_DOCKER_REGISTRY_USERNAME }}
-        password: ${{ secrets.ECMWF_DOCKER_REGISTRY_ACCESS_TOKEN }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -113,9 +107,6 @@ jobs:
     runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
-      credentials:
-        username: ${{ secrets.ECMWF_DOCKER_REGISTRY_USERNAME }}
-        password: ${{ secrets.ECMWF_DOCKER_REGISTRY_ACCESS_TOKEN }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -138,9 +129,6 @@ jobs:
     runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
-      credentials:
-        username: ${{ secrets.ECMWF_DOCKER_REGISTRY_USERNAME }}
-        password: ${{ secrets.ECMWF_DOCKER_REGISTRY_ACCESS_TOKEN }}
     strategy:
       fail-fast: false
       matrix:
@@ -272,9 +260,6 @@ jobs:
     runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
-      credentials:
-        username: ${{ secrets.ECMWF_DOCKER_REGISTRY_USERNAME }}
-        password: ${{ secrets.ECMWF_DOCKER_REGISTRY_ACCESS_TOKEN }}
     defaults:
       run:
         # In a container job the runner's fallback shell is sh, which
@@ -375,25 +360,9 @@ jobs:
 
       - name: Preflight (host must orchestrate Docker)
         run: |
-          # Keep registry creds in a fresh per-run dir, 0700 so the
-          # config.json token is not world-readable on the shared host.
-          DOCKER_CONFIG="$RUNNER_TEMP/docker-$GITHUB_RUN_ID"
-          rm -rf "$DOCKER_CONFIG"
-          mkdir -p "$DOCKER_CONFIG"
-          chmod 700 "$DOCKER_CONFIG"
-          echo "DOCKER_CONFIG=$DOCKER_CONFIG" >> "$GITHUB_ENV"
           command -v docker >/dev/null || { echo "::error::docker missing on runner host"; exit 1; }
           docker compose version >/dev/null 2>&1 || { echo "::error::docker compose plugin missing"; exit 1; }
           command -v curl >/dev/null || { echo "::error::curl missing on runner host"; exit 1; }
-
-      - name: Log in to ECCR
-        # Secrets via env, not inline: a Harbor robot username like
-        # "robot$aviso" would otherwise be shell-expanded ($aviso -> "")
-        # and the login would fail unauthorized.
-        env:
-          ECCR_USER: ${{ secrets.ECMWF_DOCKER_REGISTRY_USERNAME }}
-          ECCR_TOKEN: ${{ secrets.ECMWF_DOCKER_REGISTRY_ACCESS_TOKEN }}
-        run: printf '%s' "$ECCR_TOKEN" | docker login eccr.ecmwf.int -u "$ECCR_USER" --password-stdin
 
       - name: Clear any stale stack or runner from a cancelled run
         run: |
@@ -460,10 +429,6 @@ jobs:
         if: always()
         run: $COMPOSE down -v --remove-orphans || true
 
-      - name: Remove temporary docker credentials
-        if: always()
-        run: if [ -n "${DOCKER_CONFIG:-}" ]; then rm -rf "$DOCKER_CONFIG"; fi
-
   # ── C++ binding: build the C ABI, guard the header, build+run the example ─
   # Self-hosted in the CI image (which carries cmake and g++), with sccache so
   # the cargo build shares the cache with the other jobs. The example runs
@@ -474,9 +439,6 @@ jobs:
     runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
-      credentials:
-        username: ${{ secrets.ECMWF_DOCKER_REGISTRY_USERNAME }}
-        password: ${{ secrets.ECMWF_DOCKER_REGISTRY_ACCESS_TOKEN }}
     env:
       RUSTC_WRAPPER: sccache
       CARGO_INCREMENTAL: "0"
