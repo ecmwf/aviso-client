@@ -36,6 +36,13 @@ highlight = "all"
 [advisories]
 version = 2
 yanked = "deny"
+# Unmaintained, with no fixed release; neither advisory reports a
+# vulnerability. Remove these once the workspace moves to a maintained
+# date and duration library.
+ignore = [
+  { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; no fixed release" },
+  { id = "RUSTSEC-2026-0542", reason = "humantime is unmaintained; no fixed release" },
+]
 
 [sources]
 unknown-registry = "deny"
