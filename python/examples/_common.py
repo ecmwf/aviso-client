@@ -29,7 +29,7 @@ import contextlib
 import os
 import sys
 import tempfile
-from collections.abc import Iterable, Iterator
+from collections.abc import Generator, Iterable, Iterator
 from pathlib import Path
 from typing import TypeVar
 
@@ -68,7 +68,7 @@ def break_after(iterator: Iterable[T], n: int) -> Iterator[T]:
 
 
 @contextlib.contextmanager
-def temp_dir(prefix: str = "aviso-example-") -> Iterator[Path]:
+def temp_dir(prefix: str = "aviso-example-") -> Generator[Path]:
     """Yield a temporary directory as a ``pathlib.Path``; clean up on exit."""
     with tempfile.TemporaryDirectory(prefix=prefix) as raw:
         yield Path(raw)
