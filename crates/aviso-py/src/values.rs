@@ -39,13 +39,7 @@ use pyo3::types::{
 use pythonize::pythonize;
 
 /// `PyO3` wrapper carrying a received notification's fields.
-#[pyclass(
-    name = "Notification",
-    module = "pyaviso._native",
-    frozen,
-    eq,
-    skip_from_py_object
-)]
+#[pyclass(name = "Notification", module = "pyaviso._native", frozen, eq)]
 #[derive(Clone, PartialEq, Eq)]
 pub(crate) struct PyNotification {
     event_type: String,
@@ -238,13 +232,7 @@ impl PyNotification {
 }
 
 /// `PyO3` wrapper for a successful publish response.
-#[pyclass(
-    name = "NotifyResponse",
-    module = "pyaviso._native",
-    frozen,
-    eq,
-    skip_from_py_object
-)]
+#[pyclass(name = "NotifyResponse", module = "pyaviso._native", frozen, eq)]
 #[derive(Clone, PartialEq, Eq)]
 pub(crate) struct PyNotifyResponse {
     status: String,
@@ -314,12 +302,7 @@ impl PyNotifyResponse {
 /// `error` is `None`. On failure `error` holds the same exception instance
 /// `notify` would have raised (with its structured attributes), and
 /// `response` is `None`. `index` is the position in the input list.
-#[pyclass(
-    name = "NotifyResult",
-    module = "pyaviso._native",
-    frozen,
-    skip_from_py_object
-)]
+#[pyclass(name = "NotifyResult", module = "pyaviso._native", frozen)]
 pub(crate) struct PyNotifyResult {
     index: usize,
     response: Option<Py<PyNotifyResponse>>,
@@ -384,13 +367,7 @@ impl PyNotifyResult {
 }
 
 /// `PyO3` wrapper for the full schema catalog.
-#[pyclass(
-    name = "SchemaCatalog",
-    module = "pyaviso._native",
-    frozen,
-    eq,
-    skip_from_py_object
-)]
+#[pyclass(name = "SchemaCatalog", module = "pyaviso._native", frozen, eq)]
 #[derive(Clone, PartialEq, Eq)]
 pub(crate) struct PySchemaCatalog {
     status: String,
@@ -476,13 +453,7 @@ impl PySchemaCatalog {
 }
 
 /// `PyO3` wrapper for a single schema response.
-#[pyclass(
-    name = "SchemaResponse",
-    module = "pyaviso._native",
-    frozen,
-    eq,
-    skip_from_py_object
-)]
+#[pyclass(name = "SchemaResponse", module = "pyaviso._native", frozen, eq)]
 #[derive(Clone, PartialEq, Eq)]
 pub(crate) struct PySchemaResponse {
     status: String,

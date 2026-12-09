@@ -84,11 +84,7 @@ enum Poll {
 }
 
 /// Synchronous raw iterator over a merged stream.
-#[pyclass(
-    name = "_RawMultiIterator",
-    module = "pyaviso._native",
-    skip_from_py_object
-)]
+#[pyclass(name = "_RawMultiIterator", module = "pyaviso._native")]
 pub(crate) struct PyRawMultiIterator {
     inner: Shared,
 }
@@ -138,11 +134,7 @@ impl PyRawMultiIterator {
 }
 
 /// Asynchronous raw iterator over a merged stream.
-#[pyclass(
-    name = "_RawAsyncMultiIterator",
-    module = "pyaviso._native",
-    skip_from_py_object
-)]
+#[pyclass(name = "_RawAsyncMultiIterator", module = "pyaviso._native")]
 pub(crate) struct PyRawAsyncMultiIterator {
     inner: Shared,
     closed: Arc<AtomicBool>,

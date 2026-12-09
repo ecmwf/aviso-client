@@ -114,7 +114,7 @@ fn build_results(
 
 /// Synchronous `PyO3` client. Methods block the current Python thread
 /// while the underlying async future runs on the shared tokio runtime.
-#[pyclass(name = "AvisoClient", module = "pyaviso._native", skip_from_py_object)]
+#[pyclass(name = "AvisoClient", module = "pyaviso._native")]
 pub(crate) struct PyAvisoClient {
     inner: AvisoClient,
     config: Py<crate::config::PyResolvedConfig>,
@@ -371,11 +371,7 @@ impl PyAvisoClient {
 
 /// Async `PyO3` client. Methods return Python awaitables driven by the
 /// shared tokio runtime via `pyo3-async-runtimes`.
-#[pyclass(
-    name = "AsyncAvisoClient",
-    module = "pyaviso._native",
-    skip_from_py_object
-)]
+#[pyclass(name = "AsyncAvisoClient", module = "pyaviso._native")]
 pub(crate) struct PyAsyncAvisoClient {
     inner: AvisoClient,
     config: Py<crate::config::PyResolvedConfig>,
