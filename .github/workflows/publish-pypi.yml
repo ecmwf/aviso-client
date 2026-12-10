@@ -4,9 +4,8 @@
 name: Publish PyPI
 
 # Builds and publishes the pyaviso wheels and sdist on a release tag, gated
-# by the release invariant. Auth uses the organization PyPI API tokens when
-# they are configured and OIDC trusted publishing otherwise (see the upload
-# steps).
+# by the release invariant. Auth uses OIDC trusted publishing only (see the
+# upload step).
 #
 # Build matrix: manylinux_2_28 x86_64 and aarch64, macOS universal2 (all
 # abi3-py310, so one wheel per platform covers CPython 3.10+), plus the
@@ -240,8 +239,7 @@ jobs:
       name: pypi
     permissions:
       contents: read
-      # Required for the OIDC trusted-publishing path; harmless when the
-      # token path is active.
+      # Trusted publishing: lets the job ask GitHub for its identity token.
       id-token: write
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -303,12 +301,8 @@ jobs:
       - name: twine check
         run: /tmp/pypi-tools/bin/twine check dist/*
 
-      # Auth is dual-path by construction: when the organization API token
-      # secret is set it is used directly, and when it is absent the action
-      # falls back to OIDC trusted publishing (an empty password input is the
-      # action's documented trusted-publishing switch). Configuring a trusted
-      # publisher on PyPI makes the token removable with no workflow change.
+      # Trusted publishing: PyPI accepts this workflow, run in the pypi
+      # environment, in exchange for a short-lived upload token. No PyPI
+      # token is stored.
       - name: Upload to PyPI
         uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
-        with:
-          password: ${{ secrets.PYPI_API_TOKEN }}
