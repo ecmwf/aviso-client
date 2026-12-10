@@ -54,7 +54,7 @@ jobs:
   rust-gate:
     name: rust packaging gate
     needs: version-consistency
-    runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
+    runs-on: [self-hosted, platform-builder-docker]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
     defaults:
@@ -124,7 +124,7 @@ jobs:
   python:
     name: python packaging gate
     needs: version-consistency
-    runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
+    runs-on: [self-hosted, platform-builder-docker]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
     defaults:
