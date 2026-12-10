@@ -28,7 +28,7 @@ jobs:
     # Fork PRs skip every trusted job; ci-pass then stays red so they
     # cannot merge. A maintainer lands the work on a repo branch to gate it.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
+    runs-on: [self-hosted, platform-builder-docker]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
     env:
@@ -90,7 +90,7 @@ jobs:
   deny:
     name: cargo-deny
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
+    runs-on: [self-hosted, platform-builder-docker]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
     steps:
@@ -104,7 +104,7 @@ jobs:
   docs:
     name: mdBook
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
+    runs-on: [self-hosted, platform-builder-docker]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
     steps:
@@ -126,7 +126,7 @@ jobs:
   python:
     name: Python ${{ matrix.python }}
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
+    runs-on: [self-hosted, platform-builder-docker]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
     strategy:
@@ -257,7 +257,7 @@ jobs:
   ffi-cargo-c:
     name: ffi cargo-c install
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
+    runs-on: [self-hosted, platform-builder-docker]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
     defaults:
@@ -432,7 +432,7 @@ jobs:
   cpp:
     name: C++ binding
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, Linux, platform-builder-docker-xl, platform-builder-Ubuntu-22.04]
+    runs-on: [self-hosted, platform-builder-docker]
     container:
       image: eccr.ecmwf.int/aviso/cli-ci:0.4.0
     env:

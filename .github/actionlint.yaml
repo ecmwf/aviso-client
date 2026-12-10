@@ -3,5 +3,4 @@
 
 self-hosted-runner:
   labels:
-    - platform-builder-docker-xl
-    - platform-builder-Ubuntu-22.04
+    - platform-builder-docker
