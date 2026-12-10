@@ -17,7 +17,7 @@ use pyo3::types::{PyDict, PyInt};
 use crate::triggers::PyTrigger;
 use crate::values::validate_identifier;
 
-#[pyclass(name = "WatchRequest", module = "pyaviso._native", skip_from_py_object)]
+#[pyclass(name = "WatchRequest", module = "pyaviso._native")]
 #[derive(Clone)]
 pub(crate) struct PyWatchRequest {
     inner: WatchRequest,

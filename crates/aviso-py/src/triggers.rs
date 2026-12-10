@@ -24,7 +24,7 @@ use pyo3::types::PyList;
 use crate::error::duration_from_seconds;
 use crate::paths::normalize_path;
 
-#[pyclass(name = "Trigger", module = "pyaviso._native", skip_from_py_object)]
+#[pyclass(name = "Trigger", module = "pyaviso._native")]
 #[derive(Clone)]
 pub(crate) struct PyTrigger {
     kind: TriggerKind,

@@ -426,4 +426,53 @@ mod tests {
         .unwrap();
         assert_eq!(a, b);
     }
+
+    /// Resume keys are stored on disk, so the digest for a given input
+    /// must never change, including across dependency updates. The
+    /// expected values were computed once and must not be regenerated
+    /// unless `KEY_FORMAT_VERSION` changes.
+    #[test]
+    fn digests_are_stable_across_releases() {
+        let cases = [
+            (
+                ResumeKey::new(&url("https://aviso.example/"), "mars", &json!({}), None),
+                "2797e87c3f69fc4b7763f13df18869dcc15465c651bb25968b36c28b4cdb3061",
+            ),
+            (
+                ResumeKey::new(
+                    &url("https://aviso.example:8443/api/"),
+                    "dissemination",
+                    &json!({
+                        "destination": "FOO",
+                        "class": "od",
+                        "date": 20_261_209,
+                        "step": [0, 6, 12],
+                        "nested": {"z": true, "a": null},
+                    }),
+                    Some("schema-v1"),
+                ),
+                "4581723e7365e1f57fe816d5a14ba873110d202fa3ebe367590c35a2878f67b6",
+            ),
+            (
+                ResumeKey::new(
+                    &url("http://127.0.0.1:8000/"),
+                    "polygon",
+                    &json!({
+                        "name": "caf\u{e9} \u{1F600} \"quoted\"\n",
+                        "lat": -0.0,
+                        "lon": 13.405,
+                        "tiny": 1e-7,
+                        "huge": 1e21,
+                        "max_safe": 9_007_199_254_740_991_i64,
+                        "pow2_60": 1_152_921_504_606_846_976_u64,
+                    }),
+                    None,
+                ),
+                "84e6da0d1eec8ae1f869c97382350523c50350d9ab6402506922d01a68a99704",
+            ),
+        ];
+        for (i, (key, expected)) in cases.into_iter().enumerate() {
+            assert_eq!(key.unwrap().as_hex(), expected, "case {i}");
+        }
+    }
 }

@@ -26,7 +26,7 @@ use pyo3::types::PyTuple;
 use crate::error::map_client_error;
 
 /// Thin Python wrapper around `aviso::auth::Bearer`.
-#[pyclass(name = "Bearer", module = "pyaviso._native", skip_from_py_object)]
+#[pyclass(name = "Bearer", module = "pyaviso._native")]
 #[derive(Clone)]
 pub(crate) struct PyBearer {
     inner: Arc<dyn AuthProvider>,
@@ -54,7 +54,7 @@ impl PyBearer {
 }
 
 /// Thin Python wrapper around `aviso::auth::Basic`.
-#[pyclass(name = "Basic", module = "pyaviso._native", skip_from_py_object)]
+#[pyclass(name = "Basic", module = "pyaviso._native")]
 #[derive(Clone)]
 pub(crate) struct PyBasic {
     inner: Arc<dyn AuthProvider>,
@@ -83,7 +83,7 @@ impl PyBasic {
 }
 
 /// Thin Python wrapper around `aviso::auth::Env`.
-#[pyclass(name = "Env", module = "pyaviso._native", skip_from_py_object)]
+#[pyclass(name = "Env", module = "pyaviso._native")]
 #[derive(Clone)]
 pub(crate) struct PyEnv {
     inner: Arc<dyn AuthProvider>,
@@ -111,7 +111,7 @@ impl PyEnv {
 }
 
 /// Thin Python wrapper around `aviso::auth::ConfigFile`.
-#[pyclass(name = "ConfigFile", module = "pyaviso._native", skip_from_py_object)]
+#[pyclass(name = "ConfigFile", module = "pyaviso._native")]
 #[derive(Clone)]
 pub(crate) struct PyConfigFile {
     inner: Arc<dyn AuthProvider>,
@@ -140,7 +140,7 @@ impl PyConfigFile {
 }
 
 /// Thin Python wrapper around `aviso::auth::Chain`.
-#[pyclass(name = "Chain", module = "pyaviso._native", skip_from_py_object)]
+#[pyclass(name = "Chain", module = "pyaviso._native")]
 #[derive(Clone)]
 pub(crate) struct PyChain {
     inner: Arc<dyn AuthProvider>,
@@ -177,7 +177,7 @@ impl PyChain {
 /// when a credential is sitting in the environment or in a file. It carries no
 /// credential of its own, so it is not an `AuthProvider` and cannot go into a
 /// `Chain`.
-#[pyclass(name = "Anonymous", module = "pyaviso._native", skip_from_py_object)]
+#[pyclass(name = "Anonymous", module = "pyaviso._native")]
 #[derive(Clone)]
 pub(crate) struct PyAnonymous;
 

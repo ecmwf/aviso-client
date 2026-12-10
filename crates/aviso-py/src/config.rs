@@ -22,12 +22,7 @@ use pyo3::types::PyDict;
 use aviso::resolve::{ResolvedSettings, Source};
 
 /// The value of one setting together with where it came from.
-#[pyclass(
-    name = "SourcedValue",
-    module = "pyaviso._native",
-    frozen,
-    skip_from_py_object
-)]
+#[pyclass(name = "SourcedValue", module = "pyaviso._native", frozen)]
 pub(crate) struct PySourcedValue {
     #[pyo3(get)]
     value: Py<PyAny>,
@@ -47,12 +42,7 @@ impl PySourcedValue {
 }
 
 /// The credential a client sends, described without the secret.
-#[pyclass(
-    name = "ResolvedAuth",
-    module = "pyaviso._native",
-    frozen,
-    skip_from_py_object
-)]
+#[pyclass(name = "ResolvedAuth", module = "pyaviso._native", frozen)]
 pub(crate) struct PyResolvedAuth {
     /// `bearer`, `basic`, or a custom provider's own name.
     #[pyo3(get)]
@@ -81,12 +71,7 @@ impl PyResolvedAuth {
 }
 
 /// Everything a client's connection depends on, each with its source.
-#[pyclass(
-    name = "ResolvedConfig",
-    module = "pyaviso._native",
-    frozen,
-    skip_from_py_object
-)]
+#[pyclass(name = "ResolvedConfig", module = "pyaviso._native", frozen)]
 pub(crate) struct PyResolvedConfig {
     /// The server address with credentials removed, or `None` when no source
     /// supplied one.

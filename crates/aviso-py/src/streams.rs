@@ -60,11 +60,7 @@ impl<S> Open<S> {
 
 type Shared = Arc<AsyncMutex<Option<Open<NotificationStream>>>>;
 
-#[pyclass(
-    name = "NotificationIterator",
-    module = "pyaviso._native",
-    skip_from_py_object
-)]
+#[pyclass(name = "NotificationIterator", module = "pyaviso._native")]
 pub(crate) struct PyNotificationIterator {
     inner: Shared,
 }
@@ -164,11 +160,7 @@ enum PollOutcome {
     Error(aviso::ClientError),
 }
 
-#[pyclass(
-    name = "AsyncNotificationIterator",
-    module = "pyaviso._native",
-    skip_from_py_object
-)]
+#[pyclass(name = "AsyncNotificationIterator", module = "pyaviso._native")]
 pub(crate) struct PyAsyncNotificationIterator {
     inner: Shared,
     closed: Arc<AtomicBool>,
